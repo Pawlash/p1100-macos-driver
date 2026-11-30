@@ -12,14 +12,14 @@ The output sent to the printer is byte for byte identical to what HP's original 
 
 | Printer | Status |
 |---|---|
-| HP LaserJet Professional **P1102** (USB) | Tested, works |
+| HP LaserJet Professional **P1102** (USB) | Tested, works, including manual duplex ([#3](https://github.com/Pawlash/p1100-macos-driver/issues/3)) |
 | HP LaserJet Professional **P1109** (USB) | Tested, works, including manual duplex ([#1](https://github.com/Pawlash/p1100-macos-driver/issues/1)) |
-| HP LaserJet Professional **P1109w** (Wi-Fi) | Tested, works, including manual duplex |
+| HP LaserJet Professional **P1109w** (Wi-Fi) | Tested, works, including manual duplex ([#1](https://github.com/Pawlash/p1100-macos-driver/issues/1)) |
 | P1104, P1106, P1107, P1108 | Same driver and PPD in HP's package, should work, not tested yet |
 | P1102w and other "w" (Wi-Fi) models | HP uses a separate PPD, now generated from `hp1100w.ppd.gz`; not tested yet |
 | P1566, P1606dn | Different code path in HP's driver, not supported |
 
-Tested on macOS 27 on Apple Silicon Macs.
+Tested on macOS 27.0.1 to 27.2.1 on Apple Silicon Macs.
 
 If you try it on another model, please open an issue using the "printer report" template, whether it works or not. I'll update the table.
 

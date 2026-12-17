@@ -1,7 +1,7 @@
 Native driver for the HP LaserJet Professional P1100 series
 ===========================================================
 
-Verified so far on a P1102 and a P1109 over USB, and on a P1109w over Wi-Fi.
+Verified so far on a P1102, a P1102s and a P1109 over USB, and on a P1109w over Wi-Fi.
 
 Runs natively on Apple Silicon and Intel, without Rosetta. It replaces HP's
 Intel-only "rastertozjs" filter and sends the printer exactly the same data as

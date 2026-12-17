@@ -79,13 +79,13 @@ X="$B/component-x"
 rm -rf "$X" "$B/component.pkg"
 pkgutil --expand "$B/component-raw.pkg" "$X"
 python3 -I tools/mkpayload.py "$ROOT" "$B/payload.mtree" "$B/payload.bomlist" >/dev/null
-COPYFILE_DISABLE=1 tar --format odc --no-xattrs --no-mac-metadata -cf - "@$B/payload.mtree" \
+COPYFILE_DISABLE=1 /usr/bin/tar --format odc --no-xattrs --no-mac-metadata -cf - "@$B/payload.mtree" \
     | gzip -9 > "$X/Payload"
 rm -f "$X/Bom"
 mkbom -i "$B/payload.bomlist" "$X/Bom"
 nfiles=$(wc -l < "$B/payload.bomlist" | tr -d ' ')
 kbytes=$(( ($(gunzip -c "$X/Payload" | wc -c) + 1023) / 1024 ))
-sed -i '' -E "s/numberOfFiles=\"[0-9]+\"/numberOfFiles=\"$nfiles\"/; s/installKBytes=\"[0-9]+\"/installKBytes=\"$kbytes\"/" "$X/PackageInfo"
+/usr/bin/sed -i '' -E "s/numberOfFiles=\"[0-9]+\"/numberOfFiles=\"$nfiles\"/; s/installKBytes=\"[0-9]+\"/installKBytes=\"$kbytes\"/" "$X/PackageInfo"
 pkgutil --flatten "$X" "$B/component.pkg"
 if lsbom -s "$X/Bom" | grep -q '/\._'; then echo "AppleDouble files in package" >&2; exit 1; fi
 cat > "$B/distribution.xml" <<EOF

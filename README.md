@@ -1,6 +1,6 @@
 # Native macOS driver for the HP LaserJet Professional P1100 series
 
-> **Note:** verified on a P1102, a P1102s and a P1109 over USB, and on a P1109w over Wi-Fi (raw `pdl-datastream`). The other P1100 models should work the same way, but nobody has confirmed it yet. See [Supported printers](#supported-printers).
+> **Note:** verified on a P1102, a P1102s, a P1106 and a P1109 over USB, and on a P1109w over Wi-Fi (raw `pdl-datastream`). The other P1100 models should work the same way, but nobody has confirmed it yet. See [Supported printers](#supported-printers).
 
 HP's macOS driver for the P1100 series (P1102, P1102s, P1104, P1106, P1107, P1108, P1109) is an Intel-only binary. On Apple Silicon it only runs through Rosetta, and Apple is phasing Rosetta out after macOS 27. Once it's gone, the printer stops working even though the hardware is perfectly fine.
 
@@ -14,13 +14,14 @@ The output sent to the printer is byte for byte identical to what HP's original 
 |---|---|
 | HP LaserJet Professional **P1102** (USB) | Tested, works, including manual duplex ([#3](https://github.com/Pawlash/p1100-macos-driver/issues/3)) |
 | HP LaserJet Professional **P1102s** (USB) | Tested, works; manual duplex not tested yet ([#4](https://github.com/Pawlash/p1100-macos-driver/issues/4)) |
+| HP LaserJet Professional **P1106** (USB) | Tested, works (plain text on A4); manual duplex and EconoMode not tested yet ([#7](https://github.com/Pawlash/p1100-macos-driver/issues/7)) |
 | HP LaserJet Professional **P1109** (USB) | Tested, works, including manual duplex ([#1](https://github.com/Pawlash/p1100-macos-driver/issues/1)) |
 | HP LaserJet Professional **P1109w** (Wi-Fi) | Tested, works, including manual duplex ([#1](https://github.com/Pawlash/p1100-macos-driver/issues/1)) |
-| P1104, P1106, P1107, P1108 | Same driver and PPD in HP's package, should work, not tested yet |
+| P1104, P1107, P1108 | Same driver and PPD in HP's package, should work, not tested yet |
 | P1102w and other "w" (Wi-Fi) models | HP uses a separate PPD, now generated from `hp1100w.ppd.gz`; not tested yet |
 | P1566, P1606dn | Different code path in HP's driver, not supported |
 
-Tested on macOS 15.8.4 and on macOS 27.0.1 to 27.2.1, on Apple Silicon Macs.
+Tested on macOS 15.8.4 and on macOS 27.0.1 to 27.3.1, on Apple Silicon Macs.
 
 If you try it on another model, please open an issue using the "printer report" template, whether it works or not. I'll update the table.
 
